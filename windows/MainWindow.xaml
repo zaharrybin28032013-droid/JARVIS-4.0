@@ -43,11 +43,11 @@
             <TextBox x:Name="UserInput" Height="42" VerticalContentAlignment="Center"
                      Background="#07111B" Foreground="#FFFFFF" BorderBrush="#28516B"
                      FontSize="14" Padding="10" KeyDown="UserInput_KeyDown"/>
-            <Button Grid.Column="1" Content="ОТПРАВИТЬ" Click="SendButton_Click"
+            <Button x:Name="SendButton" Grid.Column="1" Content="ОТПРАВИТЬ" Click="SendButton_Click"
                     Margin="10,0,0,0" Padding="18,0" Background="#164968"
                     Foreground="White" BorderBrush="#3D9CCB" FontWeight="SemiBold"/>
           </Grid>
-          <TextBlock Grid.Row="3" Text="Локальные команды и заметки работают без подключения к облачному ИИ."
+          <TextBlock Grid.Row="3" Text="Свободный диалог использует настроенный OpenAI-совместимый сервер; заметки хранятся локально."
                      Foreground="#91A8BA" FontSize="11" Margin="0,10,0,0"/>
         </Grid>
       </Border>
@@ -69,7 +69,7 @@
             <TextBlock Text="LOCAL MEMORY       READY" Foreground="#A8DDBB" Margin="0,5"/>
             <TextBlock Text="TEXT COMMANDS     READY" Foreground="#A8DDBB" Margin="0,5"/>
             <TextBlock Text="WINDOWS LAUNCHER  LIMITED" Foreground="#E8C77A" Margin="0,5"/>
-            <TextBlock Text="VOICE / AI / CAD    NOT CONNECTED" Foreground="#91A8BA" Margin="0,5" TextWrapping="Wrap"/>
+            <TextBlock Text="VOICE / CAD          PLANNED" Foreground="#91A8BA" Margin="0,5" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
         <Button Content="ОТКРЫТЬ ПАПКУ ПАМЯТИ" Click="OpenMemoryFolder_Click"
@@ -77,7 +77,7 @@
                 Foreground="#CDEEFF" BorderBrush="#28516B"/>
       </StackPanel>
     </Grid>
-    <TextBlock Grid.Row="2" Text="JARVIS 4.0  •  LOCAL FIRST  •  MICROPHONE OFF"
+    <TextBlock Grid.Row="2" Text="JARVIS 4.0  •  LOCAL MEMORY  •  AI VIA CONFIG"
                Foreground="#597184" FontSize="10" HorizontalAlignment="Center"/>
   </Grid>
 </Window>
