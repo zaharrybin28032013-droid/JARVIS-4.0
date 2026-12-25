@@ -16,5 +16,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Build WPF app
+      - name: Restore and build
         run: dotnet build windows/Jarvis.Windows.csproj --configuration Release
+      - name: Publish portable Windows app
+        run: dotnet publish windows/Jarvis.Windows.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/JARVIS-4.0-win-x64
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-4.0-Windows-x64
+          path: artifacts/JARVIS-4.0-win-x64/
+          if-no-files-found: error
+          retention-days: 14
