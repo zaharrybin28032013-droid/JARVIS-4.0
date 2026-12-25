@@ -1,11 +1,11 @@
 <Window x:Class="Jarvis.Windows.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="JARVIS 4.0" Height="720" Width="1080"
-        MinHeight="620" MinWidth="900"
+        Title="JARVIS 4.0" Height="760" Width="1120"
+        MinHeight="650" MinWidth="900"
         Background="#050B12" Foreground="#EAF7FF"
         WindowStartupLocation="CenterScreen">
-  <Grid Margin="28">
+  <Grid Margin="24">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
@@ -13,56 +13,71 @@
     </Grid.RowDefinitions>
     <DockPanel>
       <StackPanel>
-        <TextBlock Text="J.A.R.V.I.S." FontSize="30" FontWeight="Light" />
+        <TextBlock Text="J.A.R.V.I.S." FontSize="30" FontWeight="Light"/>
         <TextBlock Text="PERSONAL AI SYSTEM  /  VERSION 4.0" Foreground="#63CFFF" FontSize="11" Margin="2,5,0,0"/>
       </StackPanel>
       <TextBlock DockPanel.Dock="Right" x:Name="SystemStatus" Text="SYSTEM STANDBY"
                  Foreground="#63CFFF" VerticalAlignment="Center" FontSize="12"/>
     </DockPanel>
-    <Grid Grid.Row="1" Margin="0,35,0,25">
+    <Grid Grid.Row="1" Margin="0,28,0,20">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="2*"/>
         <ColumnDefinition Width="*"/>
       </Grid.ColumnDefinitions>
-      <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="24" Margin="0,0,18,0">
+      <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="20" Margin="0,0,16,0">
         <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
-          <TextBlock Text="CONVERSATION" Foreground="#63CFFF" FontSize="12"/>
-          <TextBlock Grid.Row="1" x:Name="WelcomeText"
-                     Text="Добрый вечер, сэр. Система JARVIS 4.0 загружена. Голосовой модуль пока не подключён."
-                     TextWrapping="Wrap" FontSize="20" VerticalAlignment="Center" LineHeight="32"/>
-          <TextBlock Grid.Row="2" Text="Голосовой режим и подключение ИИ будут добавлены следующими этапами."
-                     Foreground="#91A8BA" FontSize="12" TextWrapping="Wrap"/>
+          <TextBlock Text="CONVERSATION" Foreground="#63CFFF" FontSize="12" Margin="0,0,0,12"/>
+          <TextBox Grid.Row="1" x:Name="ChatLog" IsReadOnly="True" AcceptsReturn="True"
+                   TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                   Background="#07111B" Foreground="#DCEEFF" BorderBrush="#18364D"
+                   FontSize="14" Padding="12"
+                   Text="JARVIS: Добрый вечер, сэр. Локальный режим готов. Напишите «помощь», чтобы увидеть доступные команды."/>
+          <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="UserInput" Height="42" VerticalContentAlignment="Center"
+                     Background="#07111B" Foreground="#FFFFFF" BorderBrush="#28516B"
+                     FontSize="14" Padding="10" KeyDown="UserInput_KeyDown"/>
+            <Button Grid.Column="1" Content="ОТПРАВИТЬ" Click="SendButton_Click"
+                    Margin="10,0,0,0" Padding="18,0" Background="#164968"
+                    Foreground="White" BorderBrush="#3D9CCB" FontWeight="SemiBold"/>
+          </Grid>
+          <TextBlock Grid.Row="3" Text="Локальные команды и заметки работают без подключения к облачному ИИ."
+                     Foreground="#91A8BA" FontSize="11" Margin="0,10,0,0"/>
         </Grid>
       </Border>
       <StackPanel Grid.Column="1">
-        <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="22">
+        <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="20">
           <StackPanel HorizontalAlignment="Center">
             <TextBlock Text="CORE STATUS" Foreground="#63CFFF" FontSize="12" HorizontalAlignment="Center"/>
-            <Border Width="150" Height="150" CornerRadius="75" BorderBrush="#278FC0" BorderThickness="2"
-                    Background="#102C40" Margin="0,24">
-              <TextBlock Text="J" FontSize="76" FontWeight="ExtraLight" Foreground="#9CE4FF"
+            <Border Width="138" Height="138" CornerRadius="69" BorderBrush="#278FC0" BorderThickness="2"
+                    Background="#102C40" Margin="0,20">
+              <TextBlock Text="J" FontSize="72" FontWeight="ExtraLight" Foreground="#9CE4FF"
                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <TextBlock Text="STANDBY" Foreground="#9CE4FF" FontSize="12" HorizontalAlignment="Center"/>
+            <TextBlock Text="LOCAL MODE" Foreground="#9CE4FF" FontSize="12" HorizontalAlignment="Center"/>
           </StackPanel>
         </Border>
-        <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="18" Margin="0,18,0,0">
+        <Border Background="#0B1724" BorderBrush="#18364D" BorderThickness="1" CornerRadius="18" Padding="18" Margin="0,16,0,0">
           <StackPanel>
-            <TextBlock Text="MODULES" Foreground="#63CFFF" FontSize="12" Margin="0,0,0,12"/>
-            <TextBlock Text="LOCAL AI       NOT CONNECTED" Foreground="#91A8BA" Margin="0,5"/>
-            <TextBlock Text="CLOUD AI       NOT CONNECTED" Foreground="#91A8BA" Margin="0,5"/>
-            <TextBlock Text="VOICE             NOT CONNECTED" Foreground="#91A8BA" Margin="0,5"/>
-            <TextBlock Text="MEMORY         LOCAL SHELL ONLY" Foreground="#91A8BA" Margin="0,5"/>
+            <TextBlock Text="AVAILABLE MODULES" Foreground="#63CFFF" FontSize="12" Margin="0,0,0,10"/>
+            <TextBlock Text="LOCAL MEMORY       READY" Foreground="#A8DDBB" Margin="0,5"/>
+            <TextBlock Text="TEXT COMMANDS     READY" Foreground="#A8DDBB" Margin="0,5"/>
+            <TextBlock Text="WINDOWS LAUNCHER  LIMITED" Foreground="#E8C77A" Margin="0,5"/>
+            <TextBlock Text="VOICE / AI / CAD    NOT CONNECTED" Foreground="#91A8BA" Margin="0,5" TextWrapping="Wrap"/>
           </StackPanel>
         </Border>
+        <Button Content="ОТКРЫТЬ ПАПКУ ПАМЯТИ" Click="OpenMemoryFolder_Click"
+                Margin="0,16,0,0" Padding="10" Background="#102C40"
+                Foreground="#CDEEFF" BorderBrush="#28516B"/>
       </StackPanel>
     </Grid>
-    <TextBlock Grid.Row="2" Text="JARVIS 4.0  •  WINDOWS-FIRST DEVELOPMENT  •  MICROPHONE OFF"
+    <TextBlock Grid.Row="2" Text="JARVIS 4.0  •  LOCAL FIRST  •  MICROPHONE OFF"
                Foreground="#597184" FontSize="10" HorizontalAlignment="Center"/>
   </Grid>
 </Window>
